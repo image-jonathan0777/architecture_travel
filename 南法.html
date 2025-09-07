@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>南法 15 小鎮建築之旅</title>
+  <style>
+    body { font-family: 'Noto Sans TC', sans-serif; margin: 0; padding: 0; background: #fdfcfb; color: #333; }
+    header { background: #f7d9c4; padding: 2rem; text-align: center; }
+    header h1 { margin: 0; font-size: 2.2rem; }
+    .intro { max-width: 800px; margin: 2rem auto; padding: 1rem; text-align: center; }
+    .towns { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+    .town { background: #fff; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden; transition: transform 0.2s ease; }
+    .town:hover { transform: translateY(-5px); }
+    .town img { width: 100%; height: 180px; object-fit: cover; }
+    .town-content { padding: 1rem; }
+    .town-content h3 { margin-top: 0; color: #c45a2e; }
+    .cta { text-align: center; margin: 3rem 1rem; }
+    .cta button { background: #c45a2e; color: white; border: none; padding: 1rem 2rem; font-size: 1.1rem; border-radius: 30px; cursor: pointer; transition: background 0.3s ease; }
+    .cta button:hover { background: #a94822; }
+    footer { background: #333; color: #fff; text-align: center; padding: 1.5rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>2026初夏 南法15珍寶世遺小鎮 建築 文化采風15日體驗之旅</h1>
+    <p>「真實的法國,不在巴黎,而在小鎮。」</p>
+  </header>
+
+ <section class="intro" style="max-width: 800px; margin: 40px auto; line-height: 1.8; font-size: 18px; color: #333; font-family: 'Noto Serif TC', serif;">
+  <p>
+    這次的法國小鎮之旅，靈感來自一本珍貴的鄉間攝影集。<br>
+    2024 年春天，我們親自踏訪了 22 座如詩如畫的小鎮，<br>
+    將其中最精華的 15 座串連起來，化為一段專屬於我們的探索之路。
+  </p>
+
+  <p>
+    不只是走馬看花，而是親臨其境，<br>
+    駕車穿梭在法國最動人的風景裡，真切感受這片土地的呼吸。<br>
+    這將完全不同於以往只停留在巴黎的經驗——<br>
+    你會發現一個更真實、更豐富、更令人著迷的法國！
+  </p>
+
+  <p>
+    旅途中，我們將沉醉於世界文化遺產的壯麗，<br>
+    入住薩萊爾、孔克、柯爾德山城等歷史古城鎮，<br>
+    感受在古老城牆中甦醒的晨曦。<br>
+    一路上的美食、美景與故事，將讓你的心靈與味蕾同時被喚醒。
+  </p>
+
+  <p>
+    最重要的是，你不用煩惱拉行李、不用擔心交通，<br>
+    專屬的九人座車，帶領大家以最自在的方式，深入每一座小鎮的心臟。
+  </p>
+
+  <p style="font-weight: bold; font-size: 20px; color: #444; text-align: center; margin-top: 30px;">
+    這不只是一趟旅行，而是一生一次的機會。<br>
+    如果你錯過了，你將永遠只會在照片裡遙想。<br>
+    但如果你加入，你將帶回一段專屬於你的人生傳奇！
+  </p>
+</section>
+
+ <style>
+  .towns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 40px auto;
+  }
+
+  .town {
+    position: relative;
+    height: 200px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .town:hover {
+    transform: scale(1.03);
+  }
+
+  .town-content {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 10px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    text-align: center;
+  }
+
+  /* Lightbox 基本樣式 */
+  .lightbox {
+    display: flex;
+    opacity: 0;
+    pointer-events: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.4s ease;
+  }
+
+  .lightbox img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    transform: scale(0.9);
+    transition: transform 0.4s ease;
+  }
+
+  .lightbox:target {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox:target img {
+    transform: scale(1);
+  }
+
+  /* 關閉按鈕 */
+  .lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: white;
+    font-size: 32px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+  }
+
+  .lightbox-close:hover {
+    color: #f39c12;
+  }
+</style>
+
+<div class="towns">
+  <!-- 小鎮 1 -->
+  <a href="#lightbox1">
+    <div class="town" style="background-image: url('https://source.unsplash.com/800x600/?medieval,france');">
+      <div class="town-content">
+        <h3>蒙帕其耶 (Monpazier)</h3>
+        <p>完美保存的13世紀巴斯蒂德城鎮。</p>
+      </div>
+    </div>
+  </a>
+
+  <!-- 小鎮 2 -->
+  <a href="#lightbox2">
+    <div class="town" style="background-image: url('https://source.unsplash.com/800x600/?village,france');">
+      <div class="town-content">
+        <h3>聖西拉波皮 (Saint-Cirq-Lapopie)</h3>
+        <p>法國最美村莊之一，依河谷而建。</p>
+      </div>
+    </div>
+  </a>
+
+  <!-- 小鎮 3 -->
+  <a href="#lightbox3">
+    <div class="town" style="background-image: url('https://source.unsplash.com/800x600/?castle,france');">
+      <div class="town-content">
+        <h3>科隆日拉魯日 (Collonges-la-Rouge)</h3>
+        <p>紅色砂岩建築的夢幻小鎮。</p>
+      </div>
+    </div>
+  </a>
+
+  <!-- 小鎮 4 -->
+  <a href="#lightbox4">
+    <div class="town" style="background-image: url('https://source.unsplash.com/800x600/?mountain,village,france');">
+      <div class="town-content">
+        <h3>薩萊爾 (Salers)</h3>
+        <p>參觀火山石建築村落。</p>
+      </div>
+    </div>
+  </a>
+
+  <!-- 小鎮 5 -->
+  <a href="#lightbox5">
+    <div class="town" style="background-image: url('https://source.unsplash.com/800x600/?river,village,france');">
+      <div class="town-content">
+        <h3>孔克 (Conques)</h3>
+        <p>聖福瓦修道院 朝聖之路重要遺址。</p>
+      </div>
+    </div>
+  </a>
+
+  <!-- 小鎮 6 -->
+  <a href="#lightbox6">
+    <div class="town" style="background-image: url('https://source.unsplash.com/800x600/?oldtown,france');">
+      <div class="town-content">
+        <h3>羅卡馬杜 (Rocamadour)</h3>
+        <p>懸崖上的朝聖地，黑色聖母教堂。</p>
+      </div>
+    </div>
+  </a>
+</div>
+
+<!-- Lightbox 區域 -->
+<div id="lightbox1" class="lightbox">
+  <a href="#" class="lightbox-close">&times;</a>
+  <img src="https://source.unsplash.com/1600x1200/?medieval,france" alt="蒙帕其耶小鎮放大圖">
+</div>
+
+<div id="lightbox2" class="lightbox">
+  <a href="#" class="lightbox-close">&times;</a>
+  <img src="https://source.unsplash.com/1600x1200/?village,france" alt="聖西爾拉波皮小鎮放大圖">
+</div>
+
+<div id="lightbox3" class="lightbox">
+  <a href="#" class="lightbox-close">&times;</a>
+  <img src="https://source.unsplash.com/1600x1200/?castle,france" alt="科隆日拉魯日小鎮放大圖">
+</div>
+
+<div id="lightbox4" class="lightbox">
+  <a href="#" class="lightbox-close">&times;</a>
+  <img src="https://source.unsplash.com/1600x1200/?mountain,village,france" alt="埃吉桑小鎮放大圖">
+</div>
+
+<div id="lightbox5" class="lightbox">
+  <a href="#" class="lightbox-close">&times;</a>
+  <img src="https://source.unsplash.com/1600x1200/?river,village,france" alt="杜爾多涅小鎮放大圖">
+</div>
+
+<div id="lightbox6" class="lightbox">
+  <a href="#" class="lightbox-close">&times;</a>
+  <img src="https://source.unsplash.com/1600x1200/?oldtown,france" alt="佩魯日小鎮放大圖">
+</div>
+
+
+    <!-- 其餘 12 個小鎮可依樣新增 -->
+  </section>
+
+  <section class="cta">
+    <h2>立即預約，走進南法建築與藝術之旅</h2>
+    <p>2026 夏季出發｜2026 05/15~5/29｜15 天 12 夜｜限額 8 名</p>
+   <a href="https://docs.google.com/forms/d/1Y8sUlXqvkWXFMCFWozwPM8J6rJcUNe4g5M1I91F3LuE/viewform" 
+   target="_blank" 
+   style="display:inline-block; padding:10px 20px; background-color:#007BFF; color:#fff; text-decoration:none; border-radius:6px;">
+  我要報名
+</a>
+  </section>
+
+  <footer>
+    <p>© 2026 意像圖建築空間研究所｜南法建築與生活美學體驗</p>
+  </footer>
+</body>
+</html>
